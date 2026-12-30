@@ -55,14 +55,14 @@ export const practiceResources: PracticeResource[] = [
         id: 'mirror',
         title: '2. Reflect, do not rotate',
         prompt:
-          'Reflect the marked square in the vertical mirror line through the middle column. Where does X land?',
-        diagram: '· · ·\nX · ·\n· · ·',
-        diagramDescription: 'A three-by-three board with X in row 2, column 1.',
-        answer: 'Row 2, column 3: the middle-right cell.',
+          'Reflect both marks across the middle column. Where do X and Y land? Could a half-turn give the same picture?',
+        diagram: 'Y · ·\nX · ·\n· · ·',
+        diagramDescription: 'On a three-by-three board, Y is at the top left and X is immediately below it.',
+        answer: 'X lands at middle right and Y at top right. A half-turn puts Y at bottom right.',
         explanation:
           'A vertical mirror swaps left and right while preserving the row. Column 1 becomes column 3; column 2 would stay on the mirror line. Do not move X up or down.',
         check:
-          'Reflect the result again in the same line. It should return to row 2, column 1.',
+          'Cover Y and try both moves. X alone ends in the same cell either way. Uncover Y to see why tracking a second mark matters.',
       },
       {
         id: 'l-shape',
@@ -196,15 +196,15 @@ export const practiceResources: PracticeResource[] = [
         id: 'grid',
         title: '5. Test the same row rule',
         prompt:
-          'In each row, the third value is the sum of the first two. Find the missing value.',
+          'Two rules fit the first row: add the first two entries, or add 2 to the middle entry. Which rule also fits the second row? Use it to complete the third.',
         diagram: '2   5   7\n4   6  10\n7   8   ?',
         diagramDescription:
           'A three-row grid: 2, 5, 7; 4, 6, 10; 7, 8, missing.',
         answer: '15.',
         explanation:
-          'The rule works in both complete rows: 2 + 5 = 7 and 4 + 6 = 10. Apply the same operation to the last row: 7 + 8 = 15. The prompt gives a row rule, so there is no need to invent a separate column pattern.',
+          'Both rules produce 7 in row one. In row two, adding 2 to 6 predicts 8, but the grid shows 10. Adding the entries gives 4 + 6 = 10, so use that rule in the last row: 7 + 8 = 15.',
         check:
-          'Validate your operation on every complete row before using it to fill the missing cell.',
+          'Change the middle entry of row two to 8. Which rule now explains 10? Adding 2 works, while adding the entries predicts 12. One changed example can change which rule the evidence supports.',
       },
       {
         id: 'repeat-block',
